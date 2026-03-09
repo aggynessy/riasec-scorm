@@ -1,0 +1,109 @@
+/* App Shell layout */
+.shell{
+  height: 100vh;            /* lock to viewport */
+  display: flex;
+  flex-direction: column;
+}
+
+.shell__header{
+  background: #fff;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.shell__header-inner{
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.shell__brand{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.shell__logo{
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--c-orange), var(--c-blue));
+}
+.shell__title{
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+.shell__subtitle{
+  font-size: var(--fs-ui);
+  opacity: 0.75;
+}
+
+.shell__main{
+  max-width: 1300px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 16px 20px;
+
+  /* Fill available viewport space between header and footer */
+  flex: 1;
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);   /* wider sidebar */
+  gap: 18px;
+
+  /*overflow: hidden; /* keep footer visible */
+}
+
+/* Mobile: sidebar collapses to drawer style */
+@media (max-width: 860px){
+  .shell__main{
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Slide-like stage (keeps content centered and not too wide) */
+.stage{
+  max-width: 920px;
+  margin: 4px auto;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  overflow-y: hidden;
+  overflow-x: auto;
+}
+
+/* Remove fixed aspect ratio so the stage can shrink to keep footer visible on all screens */
+
+@media (max-width: 860px){
+  .shell__main{
+    grid-template-columns: 1fr;
+  }
+  .stage{
+    max-width: 920px;
+    margin: 0 auto;
+  }
+}
+
+.shell__footer{
+  background: #fff;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+
+.shell__footer-inner{
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.shell--sidebar-collapsed .shell__main{
+  grid-template-columns: 1fr;
+}
+.shell--sidebar-collapsed #sidebar{
+  display: none;
+}
